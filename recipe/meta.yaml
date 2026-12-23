@@ -1,4 +1,7 @@
-{% set version = "2023.2.0" %}
+{% set libname = "libtbb.so.12" %}  # [linux]
+{% set libname = "libtbb.12.dylib" %}  # [osx]
+{% set libname = "tbb12.dll" %}  # [win]
+{% set version = "2023.3.0" %}
 {% set tcm_version = "1.6.0" %}
 
 {% set vtag = "v" ~ version.replace(".rc", "-rc") %}
@@ -36,10 +39,9 @@ package:
 
 source:
   url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/{{ vtag }}.tar.gz
-  sha256: 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
+  sha256: f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20
   patches:
     - patches/0001-disable-windows-path-hack-that-s-wrong-for-conda.patch
-    - patches/0002-tcm-install-rules.patch
     - patches/0003-tbb-process-shutdown.patch
     - patches/0004-tcm-fix-test-rb.patch
 
