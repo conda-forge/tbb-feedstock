@@ -42,7 +42,6 @@ source:
   sha256: f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20
   patches:
     - patches/0001-disable-windows-path-hack-that-s-wrong-for-conda.patch
-    - patches/0002-tcm-install-rules.patch
     - patches/0003-tbb-process-shutdown.patch
     - patches/0004-tcm-fix-test-rb.patch
 
